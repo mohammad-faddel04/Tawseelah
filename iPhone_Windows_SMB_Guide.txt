@@ -1,0 +1,135 @@
+iPhone to Windows File Sharing (SMB) Step-by-Step Setup Guide | Windows
+10/11 & iPhone
+
+================================================== 1. CREATE THE FOLDER
+YOU WANT TO SHARE ==================================================
+
+1.  Open File Explorer.
+2.  Go to the location where you want to receive files.
+3.  Create a folder, for example: iPhone Transfer.
+4.  Right-click the folder and choose Properties.
+5.  Open the Sharing tab.
+6.  Click Advanced Sharing.
+7.  Enable Share this folder.
+8.  Click Permissions.
+9.  Select the Windows user account you will use to connect.
+10. Allow the required permissions:
+    -   Read
+    -   Change
+11. Click Apply, then OK.
+
+Note: Share only the folder you created, not your entire user folder or
+the C: drive.
+
+================================================== 2. CONFIGURE NETWORK
+SHARING IN WINDOWS ==================================================
+
+Open: Settings > Network & Internet > Advanced network settings >
+Advanced sharing settings
+
+Under Private networks: - Network discovery: ON - File and printer
+sharing: ON
+
+Under Public networks: - Network discovery: OFF - File and printer
+sharing: OFF
+
+Under All networks: - Public folder sharing: OFF - File sharing
+connections: Use 128-bit encryption - Password protected sharing: ON
+
+IF YOUR CURRENT NETWORK PROFILE IS PUBLIC:
+
+1.  Open Settings.
+2.  Go to Network & Internet.
+3.  Select Ethernet or Wi-Fi, depending on how the PC is connected.
+4.  Open Network profile type.
+5.  Select Private, but only if this is a trusted network.
+
+================================================== 3. FIND THE
+COMPUTER’S IPv4 ADDRESS
+==================================================
+
+1.  Press Win + R.
+
+2.  Type: cmd
+
+3.  Press Enter.
+
+4.  Type the following command:
+
+    ipconfig
+
+5.  Find the section for the connection currently being used:
+
+    -   Ethernet adapter, if the PC uses an Ethernet cable.
+    -   Wireless LAN adapter Wi-Fi, if the PC uses Wi-Fi.
+
+6.  Find the line named IPv4 Address.
+
+Example:
+
+IPv4 Address . . . . . . . . . . : 192.168.1.10
+
+Your address will probably be different. Use the IPv4 address shown on
+your PC.
+
+================================================== 4. CONNECT FROM THE
+iPHONE ==================================================
+
+1.  Open the Files app.
+
+2.  Tap Browse.
+
+3.  Tap the three dots (…) in the top-right corner.
+
+4.  Select Connect to Server.
+
+5.  In the Server field, enter:
+
+    smb://192.168.1.10
+
+6.  Replace 192.168.1.10 with the computer’s actual IPv4 address.
+
+7.  Tap Connect.
+
+8.  Select Registered User.
+
+9.  Enter:
+
+    -   Name: Your Windows account username.
+    -   Password: The password you use for your Windows account.
+
+10. Tap Next or Connect.
+
+After the connection succeeds, the shared folder (for example, iPhone
+Transfer) should appear in Files.
+
+================================================== 5. TROUBLESHOOTING
+==================================================
+
+Problem: “There was a problem with the name or address.” Check that the
+IPv4 address is correct and that the server address starts with smb://
+
+Problem: “Username or password is incorrect.” Check the Windows account
+username and password. If you normally sign in using a PIN, use your
+account password instead.
+
+Problem: “Server cannot be found.” Make sure the iPhone and PC can
+communicate over the same local network. Being connected to the same
+internet provider does not always mean they are on the same local
+network.
+
+Problem: The connection does not work even though the details are
+correct. Recheck the Windows Network profile and the Advanced sharing
+settings in Section 2.
+
+Problem: You can see the folder but cannot add or edit files. Recheck
+the account permissions in both: - Folder Properties > Sharing >
+Advanced Sharing > Permissions - Folder Properties > Security
+
+Problem: Other folders such as Desktop or Documents appear. Check that
+you connected to the intended shared folder and review the shares listed
+in Windows. In Command Prompt, run:
+
+net share
+
+This displays the shared resources configured on the PC.

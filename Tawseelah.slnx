@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Tawseelah.Api/Tawseelah.Api.csproj" />
+  <Project Path="Tawseelah.Application/Tawseelah.Application.csproj" />
+  <Project Path="Tawseelah.Domain/Tawseelah.Domain.csproj" />
+  <Project Path="Tawseelah.Infrastructure/Tawseelah.Infrastructure.csproj" />
+  <Project Path="Tawseelah.Domain.UnitTests/Tawseelah.Domain.UnitTests.csproj" />
+  <Project Path="Tawseelah.Application.UnitTests/Tawseelah.Application.UnitTests.csproj" />
+  <Project Path="Tawseelah.Api.IntegrationTests/Tawseelah.Api.IntegrationTests.csproj" />
+</Solution>
